@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supreme Constitution of the Duck Federation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #070b14;
+      color: #f3f4f6;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 26s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#070b14] text-gray-100 antialiased selection:bg-amber-400 selection:text-black">
+  <!-- DNN TV Ticker -->
+  <div class="bg-amber-500 text-black font-bold text-xs sm:text-sm py-2 px-3 overflow-hidden border-b border-amber-300">
+    <div class="animate-ticker">
+      DNN TV BROADCAST: SUPREME CONSTITUTION OF THE DUCK FEDERATION • SUPREME LEADER KING ISHAN • FIELD MARSHAL FRIKALI &amp; THE ENTENPAKT • OFFICIAL DISCORD: https://discord.gg/J3vxVhega • QUARANTINE ALERTS ACTIVE FOR NEW DUCKYINGJONG NAKILAB BOYS HOSTEL (1899) &amp; FRIKALI BRAKE PARK (1966)
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <!-- Flag, Coat of Arms & Header -->
+    <header class="bg-[#0d1424] border border-amber-500/30 rounded-2xl p-6 text-center space-y-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <!-- Tricolour Flag -->
+        <div class="w-44 rounded-lg overflow-hidden border border-white/20 shadow-md">
+          <div class="h-7 bg-black"></div>
+          <div class="h-7 bg-sky-400"></div>
+          <div class="h-7 bg-emerald-700"></div>
+          <div class="bg-slate-900 text-[11px] py-1 px-2 text-gray-200">
+            Black (Space) • Sky Blue (Sky) • Deep Green + Lime (Ground)
+          </div>
+        </div>
+
+        <!-- Emerald Coat of Arms Emblem -->
+        <div class="w-24 h-24 rounded-full bg-emerald-950 border-2 border-emerald-400 flex flex-col items-center justify-center shadow-lg">
+          <span class="text-2xl">🦆</span>
+          <span class="text-[10px] tracking-widest uppercase text-emerald-300 font-bold">Duck Fed</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs tracking-[0.2em] uppercase text-amber-400 font-semibold">
+          Official Sovereign Government &amp; Constitutional Portal
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-wide text-white">
+          SUPREME CONSTITUTION OF THE DUCK FEDERATION
+        </h1>
+        <p class="text-sm text-gray-300">
+          Heritage of Duckyland (1800) • Dual Monarchy of Goduckland (1821) • Sovereign Restoration of the Duck Federation (2002)
+        </p>
+      </div>
+
+      <!-- Navigation & Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+        <a href="https://discord.gg/J3vxVhega" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition">
+          Join Sovereign Discord Server
+        </a>
+        <button type="button" onclick="showTab('constitution')" id="btn-constitution"
+                class="tab-btn px-4 py-2 rounded-lg bg-amber-400 text-black text-sm font-bold transition">
+          Supreme Constitution
+        </button>
+        <button type="button" onclick="showTab('military')" id="btn-military"
+                class="tab-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-100 text-sm font-semibold transition">
+          Military &amp; Entenpakt
+        </button>
+        <button type="button" onclick="showTab('history')" id="btn-history"
+                class="tab-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-100 text-sm font-semibold transition">
+          History &amp; Quarantine Zones
+        </button>
+        <button type="button" onclick="window.print()"
+                class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-100 text-sm font-semibold transition">
+          Print / Download Official PDF
+        </button>
+        <button type="button" onclick="toggleEditMode()"
+                class="px-4 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-sm font-semibold transition">
+          Edit / Amend Constitution
+        </button>
+      </div>
+    </header>
+
+    <!-- Read-Only Notice -->
+    <section class="bg-[#0e172a] border border-sky-500/30 rounded-xl p-4 text-sm space-y-1">
+      <p class="font-semibold text-white">
+        Read-Only Public Mode: Visitors may read, cite, and print the Constitution. Only the Supreme Leader may enter Edit / Amend Constitution mode.
+      </p>
+      <p class="text-amber-300 break-all">
+        Discord: https://discord.gg/J3vxVhega
+      </p>
+    </section>
+
+    <!-- Leadership & Governance Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-[#0e1627] border border-amber-500/25 rounded-xl p-5 space-y-1">
+        <p class="text-xs uppercase tracking-wider text-gray-400">Supreme Leader</p>
+        <h2 class="text-xl font-bold text-amber-400">KING ISHAN</h2>
+        <p class="text-sm text-gray-300">Sovereign Authority, Heir Selector &amp; Constitutional Architect</p>
+      </div>
+
+      <div class="bg-[#0e1627] border border-slate-700 rounded-xl p-5 space-y-1">
+        <p class="text-xs uppercase tracking-wider text-gray-400">Elected Executive Offices</p>
+        <h2 class="text-xl font-bold text-sky-300">CM • PM • PRESIDENT</h2>
+        <p class="text-sm text-gray-300">Elections Change Only CM, PM &amp; President</p>
+      </div>
+
+      <div class="bg-[#0e1627] border border-slate-700 rounded-xl p-5 space-y-1">
+        <p class="text-xs uppercase tracking-wider text-gray-400">Armed Forces &amp; Entenpakt</p>
+        <h2 class="text-xl font-bold text-amber-300">FM FRIKALI • ENTENPAKT</h2>
+        <p class="text-sm text-gray-300">Field Marshal Frikali &amp; Collective Defense (Est. 1950)</p>
+      </div>
+
+      <div class="bg-[#0e1627] border border-emerald-500/25 rounded-xl p-5 space-y-1">
+        <p class="text-xs uppercase tracking-wider text-gray-400">Sovereign Diplomacy &amp; Agencies</p>
+        <h2 class="text-xl font-bold text-emerald-300">RAZAKARZ • PSAA • ALLIES</h2>
+        <p class="text-sm text-gray-300">Paratroop &amp; Counter-Terror Commandos, PSAA &amp; Allied States</p>
+      </div>
+    </section>
+
+    <!-- Passcode-Protected Editor Panel (Hidden Until Unlocked) -->
+    <section id="editor-panel" class="hidden bg-[#121c33] border border-amber-400 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-amber-300">Supreme Leader Amendment Editor</h2>
+        <button type="button" onclick="lockEditor()" class="text-xs px-3 py-1 rounded bg-slate-800 text-gray-200">
+          Lock Mode
+        </button>
+      </div>
+      <textarea id="constitution-editor" rows="12"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm text-gray-100 focus:outline-none focus:border-amber-400"></textarea>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" onclick="saveAmendment()"
+                class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
+          Save Amendment (Browser)
+        </button>
+        <button type="button" onclick="resetAmendment()"
+                class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold">
+          Reset Default Text
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 1: SUPREME CONSTITUTION -->
+    <section id="tab-constitution" class="tab-panel bg-[#0d1424] border border-slate-800 rounded-2xl p-6 space-y-5">
+      <h2 class="text-2xl font-bold text-amber-400">Articles of the Supreme Constitution</h2>
+      <div id="constitution-body" class="space-y-4 text-sm sm:text-base leading-relaxed text-gray-200">
+        <p><strong>Article I — Sovereignty &amp; Supreme Leadership:</strong> The Duck Federation stands as a unified democratic-nationalist superpower with individual voting states under the supreme leadership of <strong>King Ishan</strong>, while <strong>Field Marshal Frikali</strong> commands military operations.</p>
+        <p><strong>Article II — Hybrid Executive Governance:</strong> Voting states and citizens elect the <strong>CM</strong>, <strong>PM</strong>, and <strong>President</strong>. Elections govern those executive offices without altering supreme constitutional sovereignty or defense doctrine.</p>
+        <p><strong>Article III — Economic &amp; Cultural Statutes:</strong> Following the 2001 economic reorganization toward Type I status and the 2002 founding of the Duck Federation, Fanta and Grimace remain banned, while Zebki fruit, Enten-Braised Steamed Dumplings, Go-Duck Borderlands Flatbread &amp; Spiced Curd, Pan-Seared Himalayan Mountain Trout with Wild Herb Emulsion, Zebki Glazed Roast, and Revenant’s Shadow Smoked Sausage are recognized as national delicacies.</p>
+        <p><strong>Article IV — Constitutional Amendments:</strong> Only authorized leadership holding the sovereign amendment passcode may modify constitutional text.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: MILITARY & ENTENPAKT -->
+    <section id="tab-military" class="tab-panel hidden bg-[#0d1424] border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-amber-400">Armed Forces, Entenpakt &amp; Strategic Assets</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-gray-200">
+        <li><strong>Command &amp; Special Forces:</strong> Led operationally with Field Marshal Frikali; the <strong>Razakarz</strong> handle paratrooping and counter-insurgency/anti-terror operations, while <strong>PSAA</strong> (Pranksters Socialized Associational Association) conducts NASA ragebait operations.</li>
+        <li><strong>Standard Infantry &amp; Support Weapons:</strong> The <strong>Bulka-67 SMG</strong> (AK-47 core, rifle barrel, stock used as grip, M1981 trigger, PPSH drum magazine, 9×9 enten rounds) is standard across the Duck National Army and Entenpakt members, alongside the <strong>Bulka-67 LMG</strong> (100-round M1919 mag), scout variant, <strong>ARISAKA A1</strong> marksman rifle (pistol grip + DP 26 stock), and <strong>KGD-40</strong> impact grenades (2 per soldier).</li>
+        <li><strong>Artillery &amp; Rocketry:</strong> <strong>Pan 47</strong> heavy artillery (5 cm calibers, AI aiming, low-cost $2/unit production) and the <strong>HUN89</strong> field rocket launcher (12.9 cm EE rockets, up to 600 RPM, autoloader AI aiming).</li>
+        <li><strong>Armor, Air &amp; Naval Power:</strong> <strong>DFST 6</strong> main battle tanks (surrounded by autocannons, 230-pounder autoloader main gun, AI aiming), <strong>DFSJ</strong> Mach 20 VTOL jets with Mach 290 homing missiles, 11 aircraft carriers led by <em>Admiral Ducksworth</em>, and 67 nuclear submarines.</li>
+        <li><strong>Strategic Deterrence &amp; Allies:</strong> Arsenal of 4,000 nukes, 3,000 atom bombs, 500 hydrogen bombs, and 500 antimatter bombs. Allied with India, Pakistan, China, Afghanistan, Iran, Kazakhstan and Central Asia, Russia, Monkey Land, Chicken Land, Dogland, Noobik Stratocracy, and Catland.</li>
+      </ul>
+    </section>
+
+    <!-- TAB 3: HISTORY & QUARANTINE ZONES -->
+    <section id="tab-history" class="tab-panel hidden bg-[#0d1424] border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-amber-400">Historical Chronicle &amp; Quarantine Zones</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-gray-200">
+        <li><strong>1800–1867:</strong> Ducky the First founds Duckyland (1800), fights the 1812 independence war against the Prussian East India Company, adopts the single-shot bolt-action rifle (1813), forms the dual monarchy of Goduckland with Goatland under Surjo the I and Ducky the I (1821), introduces Pan 47 artillery (1847) and K&amp;C Model 54 rifles (1855), and enters cryo-preservation in 1867 as Ducky the Second takes the throne.</li>
+        <li><strong>1889–1918:</strong> HUN89 rocket launchers enter service (1889); Ankit liberates Monkey Land from German colonial rule and the <strong>New Duckyingjong nakilab Boys Hostel</strong> closes in 1899 after <em>Guglaa jame goke</em> sightings and fatal <em>Weqeres</em> encounters; Ducky the Second leads the Golden Era and early Himalayan-Tunnel prototypes until 1913/1914; Ducky the Third ascends in 1914 and Goduckland enters WWI on November 5, 1918 after the sinking of <em>DCS Destuchenhaben</em>.</li>
+        <li><strong>1920–1981:</strong> Alexander the Ducky I assassinates Ducky the Third in 1920 and enforces anti-Zebki rule until Dhananjay the First overthrows him in 1953; KGD-40 grenades (1940), WWII alignment (1941), the <strong>Entenpakt</strong> (1950), <strong>Frikali Brake Park</strong> quarantine due to revenants (1966), Bulka-67 adoption (1967), Surjo's 1971 betrayal and NDPG martial law (1972–1980), and M1981 trigger upgrades (1981).</li>
+        <li><strong>1999–2026:</strong> The 1999 Nuclear Smithereen Event and Chicken Land secession; 2000 Goatland split; King Ishan's 2001 rise and 2002 founding of the Duck Federation; the <strong>Duck-Vocaloid War</strong> over iron imports (Kasane Teto vs. Hatsune Miku); and the <strong>16th Go-Duck War</strong> (2026) culminating in the Duckyingjong Trials and Surjo's exile to the Andaman Islands.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const PASSCODE = "ishanmahanta67";
+    const STORAGE_KEY = "duck_federation_constitution_html_v1";
+
+    function showTab(name) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-amber-400", "text-black", "font-bold");
+        btn.classList.add("bg-slate-800", "text-gray-100", "font-semibold");
+      });
+      const targetPanel = document.getElementById("tab-" + name);
+      const targetBtn = document.getElementById("btn-" + name);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+      if (targetBtn) {
+        targetBtn.classList.remove("bg-slate-800", "text-gray-100", "font-semibold");
+        targetBtn.classList.add("bg-amber-400", "text-black", "font-bold");
+      }
+    }
+
+    function toggleEditMode() {
+      const panel = document.getElementById("editor-panel");
+      const editor = document.getElementById("constitution-editor");
+      const bodyEl = document.getElementById("constitution-body");
+      const entered = prompt("Enter Supreme Leader passcode to edit:");
+      if (entered === PASSCODE) {
+        showTab("constitution");
+        editor.value = bodyEl.innerHTML.trim();
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth" });
+      } else if (entered !== null) {
+        alert("Invalid passcode.");
+      }
+    }
+
+    function saveAmendment() {
+      const editor = document.getElementById("constitution-editor");
+      const bodyEl = document.getElementById("constitution-body");
+      bodyEl.innerHTML = editor.value;
+      try {
+        localStorage.setItem(STORAGE_KEY, editor.value);
+      } catch (e) {}
+      alert("Amendment applied in your browser.");
+    }
+
+    function resetAmendment() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      location.reload();
+    }
+
+    (function restoreSaved() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          document.getElementById("constitution-body").innerHTML = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+  </html>
+  
